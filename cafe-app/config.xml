@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="br.ufv.cafe.diagnostico" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>Folha de Café</name>
+    <description>Diagnóstico de doenças do café por foto da folha</description>
+    <content src="index.html" />
+    <access origin="*" />
+    <preference name="scheme" value="http" />
+    <preference name="BackgroundColor" value="#131a17" />
+    <plugin name="cordova-plugin-camera" spec="^7.0.0" />
+    <platform name="android">
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+            <application android:usesCleartextTraffic="true" />
+        </edit-config>
+    </platform>
+</widget>

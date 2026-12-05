@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src * data: blob: gap: 'unsafe-inline' 'unsafe-eval'; img-src * data: blob:; connect-src * data: blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131a17">
+<title>Doenças do café por foto da folha</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">CLASSIFICAÇÃO DE FOLHAS DE CAFÉ</p>
+  <h1>Doenças do café por foto da folha</h1>
+  <p class="sub">Envie uma ou mais fotos de folhas. Não precisa recortar nem marcar a folha: deixe-a no centro da foto.</p>
+
+  <section class="envio">
+    <div class="zona">
+      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <button class="link" id="escolher">Escolha as fotos</button>
+      <p class="peq">JPG ou PNG, até 12 fotos por vez, com a folha no centro</p>
+      <div class="minis" id="minis"></div>
+    </div>
+    <div class="acoes">
+      <p class="peq" id="contagem"></p>
+      <button class="sec" id="camera">Tirar foto</button>
+      <button id="analisar" disabled>Analisar</button>
+    </div>
+  </section>
+  <input id="arquivo" type="file" accept="image/*" multiple hidden>
+  <input id="arquivo-camera" type="file" accept="image/*" capture="environment" hidden>
+  <p id="erro" class="aviso" hidden></p>
+  <p id="carregando" class="carregando" hidden></p>
+  <section id="resultados"></section>
+
+  <details class="servidor" id="det">
+    <summary>Servidor do modelo</summary>
+    <div class="linha"><input id="servidor" type="url" inputmode="url" placeholder="http://192.168.0.10:5000" autocomplete="off"><button class="sec" id="salvar">Testar</button></div>
+    <p class="peq" id="status">Endereço do computador que está rodando a API.</p>
+  </details>
+
+  <footer class="rodape">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19c3-4 6-7 10-9"/></svg>
+    <p><b>Apoio à decisão. Não substitui o agrônomo.</b> <span id="rodape">Modelos treinados em folhas de café arábica destacadas, fotografadas sobre fundo claro (BRACOL); em fotos tiradas na planta e em outras espécies o acerto é menor.</span></p>
+  </footer>
+</main>
+<script src="cordova.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
